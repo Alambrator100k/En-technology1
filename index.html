@@ -86,4 +86,5 @@ function updateProgress(id){const n=banks[id].filter((q,i)=>document.querySelect
 function grade(id){let score=0;banks[id].forEach((q,i)=>{const s=document.querySelector(`input[name="${id}-${i}"]:checked`),f=document.getElementById(`${id}-fb-${i}`);f.classList.remove('hidden');if(s&&+s.value===q.a){score++;f.className='feedback correct';f.textContent='✓ صحيح. '+q.e}else{f.className='feedback incorrect';f.textContent='✗ الإجابة الصحيحة: '+q.o[q.a]+'. '+q.e}});const p=Math.round(score/banks[id].length*100),note=p===100?'ممتاز! أتقنت المستوى.':p>=70?'شغل ممتاز! راجع الأسئلة التي أخطأت فيها.':p>=50?'بداية جيدة؛ اقرأ الشرح وأعد المحاولة.':'ولا يهمك؛ ارجع للشرح خطوة خطوة ثم جرّب مرة أخرى.';document.getElementById(id+'Result').textContent=`نتيجتك: ${score} من ${banks[id].length} (${p}٪). ${note}`}
 function resetQuiz(id){renderQuiz(id);document.getElementById(id+'Result').textContent=''}
 renderQuiz('beginnerQuiz');renderQuiz('practice');renderQuiz('exam');
-</script></body></html>
+</script><!-- alambrator-footer --><div style="text-align:center;padding:14px 10px;margin:0;font:12px/1.4 system-ui,Segoe UI,Arial,sans-serif;color:#9ca3af;background:transparent;clear:both"><a href="https://alambrator100k.github.io/" style="color:#ef4444;text-decoration:none;letter-spacing:2px;font-weight:700" target="_self" rel="noopener">&#128081; ALAMBRATOR</a></div>
+</body></html>
